@@ -1,0 +1,19 @@
+{
+    "local_required_artifacts_present":  20,
+    "local_missing":  [
+
+                      ],
+    "protected_content_unchanged_after_CRLF_normalization":  true,
+    "protected_sha256":  {
+                             "06-lab-complete/check_production_ready.py":  "88e975e418e5fac30741e1f0657950f38c919dd990a6a58ae0b8e23a7c58130d",
+                             "06-lab-complete/benchmark-observability/develop/eval/golden_dataset.jsonl":  "e13c07f6856b2dbec090bcb8ce0a7480e0442292d29921e8663998676bc19d56"
+                         },
+    "generated_api_key_absent_from_git_visible_files":  true,
+    "manual_pending":  [
+                           "GitHub public/name check; commit/push; LMS submission"
+                       ],
+    "public_deployment_passed":  true,
+    "public_url":  "https://k5-l3b-day14-nguyenvantuan-2a202604121-deploymen-production.up.railway.app",
+    "local_and_cloud_keys_absent_from_git_visible_files":  true,
+    "dashboard_screenshot_verified":  true
+}

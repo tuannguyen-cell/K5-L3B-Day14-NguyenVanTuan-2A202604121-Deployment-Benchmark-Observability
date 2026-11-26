@@ -1,0 +1,128 @@
+{
+  "ask_rps": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.023,
+            "15.582668479618427"
+          ]
+        }
+      ]
+    }
+  },
+  "error_rate": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.024,
+            "0.19486563710246863"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_s": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.027,
+            "1.8944579745849077"
+          ]
+        }
+      ]
+    }
+  },
+  "avg_s": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.028,
+            "0.5773258192442543"
+          ]
+        }
+      ]
+    }
+  },
+  "rps_by_instance": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "instance": "172.22.0.5:8000"
+          },
+          "value": [
+            1795687813.03,
+            "5.091186792006837"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "172.22.0.8:8000"
+          },
+          "value": [
+            1795687813.03,
+            "5.236554056511146"
+          ]
+        },
+        {
+          "metric": {
+            "instance": "172.22.0.9:8000"
+          },
+          "value": [
+            1795687813.03,
+            "5.254927631100443"
+          ]
+        }
+      ]
+    }
+  },
+  "input_tokens_s": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.031,
+            "971.798694037604"
+          ]
+        }
+      ]
+    }
+  },
+  "output_tokens_s": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1795687813.032,
+            "509.8279107297607"
+          ]
+        }
+      ]
+    }
+  },
+  "public_metrics_status": 404
+}

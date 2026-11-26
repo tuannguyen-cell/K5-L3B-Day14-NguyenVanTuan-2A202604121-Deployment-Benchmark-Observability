@@ -1,0 +1,29 @@
+{
+  "base": "http://localhost:18000",
+  "checks": [
+    {
+      "path": "/health",
+      "authenticated": false,
+      "status": 200
+    },
+    {
+      "path": "/ready",
+      "authenticated": false,
+      "status": 200
+    },
+    {
+      "path": "/ask",
+      "authenticated": false,
+      "status": 401
+    },
+    {
+      "path": "/ask",
+      "authenticated": true,
+      "status": 200
+    }
+  ],
+  "concurrent_requests": 20,
+  "successes_after_one_prior_request": 9,
+  "limited": 11,
+  "workers": 2
+}

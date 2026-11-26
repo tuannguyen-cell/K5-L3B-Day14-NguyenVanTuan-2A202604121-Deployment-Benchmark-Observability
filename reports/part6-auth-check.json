@@ -1,0 +1,111 @@
+{
+  "checks": [
+    {
+      "phase": "configured_key",
+      "case": "health_public",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "missing_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 401,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "wrong_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 401,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "empty_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 401,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "non_ascii_wrong_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 401,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "correct_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 200,
+      "body": {
+        "question": "Hello",
+        "answer": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."
+      }
+    },
+    {
+      "phase": "configured_key",
+      "case": "invalid_input_with_correct_key",
+      "method": "POST",
+      "path": "/ask",
+      "status": 422,
+      "body": {
+        "detail": [
+          {
+            "type": "string_too_short",
+            "loc": [
+              "body",
+              "question"
+            ],
+            "msg": "String should have at least 1 character",
+            "input": "",
+            "ctx": {
+              "min_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "phase": "empty_configuration",
+      "case": "health_public",
+      "method": "GET",
+      "path": "/health",
+      "status": 200,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "phase": "empty_configuration",
+      "case": "deny_when_unconfigured",
+      "method": "POST",
+      "path": "/ask",
+      "status": 401,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    }
+  ],
+  "json_log_records": 9,
+  "keys_absent_from_logs": true,
+  "temporary_servers_stopped": true
+}

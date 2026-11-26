@@ -1,0 +1,100 @@
+{
+  "changed_at_unix": 1795687530.2825053,
+  "combined_experiment": true,
+  "alerts": {
+    "LLMCostBurnRateHigh": {
+      "seconds_since_config_change": 2.6,
+      "alert": {
+        "labels": {
+          "alertname": "LLMCostBurnRateHigh",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "T\u1ed1c \u0111\u1ed9 chi ti\u00eau hi\u1ec7n t\u1ea1i: $6.04/gi\u1edd",
+          "summary": "Chi ph\u00ed LLM \u0111ang v\u01b0\u1ee3t $2/gi\u1edd"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-26T10:02:37.571501534Z",
+        "value": "6.0429950423992e+00"
+      }
+    },
+    "AgentHighErrorRate": {
+      "seconds_since_config_change": 102.7,
+      "alert": {
+        "labels": {
+          "alertname": "AgentHighErrorRate",
+          "severity": "critical"
+        },
+        "annotations": {
+          "description": "Error rate hi\u1ec7n t\u1ea1i: 20.68% (SLO: < 5%)",
+          "summary": "Error rate /ask v\u01b0\u1ee3t 5%"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-26T10:06:07.401817116Z",
+        "value": "2.0681551116333727e-01"
+      }
+    },
+    "AgentHighLatencyP95": {
+      "seconds_since_config_change": 162.7,
+      "alert": {
+        "labels": {
+          "alertname": "AgentHighLatencyP95",
+          "severity": "warning"
+        },
+        "annotations": {
+          "description": "p95 hi\u1ec7n t\u1ea1i: 1.891s (SLO: < 1s)",
+          "summary": "p95 latency /ask v\u01b0\u1ee3t 1 gi\u00e2y"
+        },
+        "state": "firing",
+        "activeAt": "2026-11-26T10:06:07.401817116Z",
+        "value": "1.890862900659249e+00"
+      }
+    }
+  },
+  "snapshot": {
+    "status": "success",
+    "data": {
+      "alerts": [
+        {
+          "labels": {
+            "alertname": "AgentHighErrorRate",
+            "severity": "critical"
+          },
+          "annotations": {
+            "description": "Error rate hi\u1ec7n t\u1ea1i: 22.21% (SLO: < 5%)",
+            "summary": "Error rate /ask v\u01b0\u1ee3t 5%"
+          },
+          "state": "firing",
+          "activeAt": "2026-11-26T10:06:07.401817116Z",
+          "value": "2.2209295436795642e-01"
+        },
+        {
+          "labels": {
+            "alertname": "AgentHighLatencyP95",
+            "severity": "warning"
+          },
+          "annotations": {
+            "description": "p95 hi\u1ec7n t\u1ea1i: 1.891s (SLO: < 1s)",
+            "summary": "p95 latency /ask v\u01b0\u1ee3t 1 gi\u00e2y"
+          },
+          "state": "firing",
+          "activeAt": "2026-11-26T10:06:07.401817116Z",
+          "value": "1.890862900659249e+00"
+        },
+        {
+          "labels": {
+            "alertname": "LLMCostBurnRateHigh",
+            "severity": "warning"
+          },
+          "annotations": {
+            "description": "T\u1ed1c \u0111\u1ed9 chi ti\u00eau hi\u1ec7n t\u1ea1i: $3.87/gi\u1edd",
+            "summary": "Chi ph\u00ed LLM \u0111ang v\u01b0\u1ee3t $2/gi\u1edd"
+          },
+          "state": "firing",
+          "activeAt": "2026-11-26T10:02:37.571501534Z",
+          "value": "3.8682067540993694e+00"
+        }
+      ]
+    }
+  }
+}

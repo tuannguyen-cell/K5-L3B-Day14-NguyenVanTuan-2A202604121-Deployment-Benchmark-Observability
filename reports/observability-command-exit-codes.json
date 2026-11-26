@@ -1,0 +1,30 @@
+[
+  {
+    "name": "obs-build",
+    "exit_code": 0
+  },
+  {
+    "name": "promtool-rules",
+    "exit_code": 0
+  },
+  {
+    "name": "locust-scale-1",
+    "exit_code": 1
+  },
+  {
+    "name": "scale-up-3",
+    "exit_code": 0
+  },
+  {
+    "name": "locust-scale-3",
+    "exit_code": 1
+  },
+  {
+    "name": "chaos-enable",
+    "exit_code": 0
+  },
+  {
+    "name": "chaos-restore",
+    "exit_code": 0
+  }
+]

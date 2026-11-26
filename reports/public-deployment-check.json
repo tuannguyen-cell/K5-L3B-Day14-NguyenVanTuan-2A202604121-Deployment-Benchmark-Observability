@@ -1,0 +1,52 @@
+{
+  "url": "https://k5-l3b-day14-nguyenvantuan-2a202604121-deploymen-production.up.railway.app",
+  "checked_at_utc": "2026-11-26T10:31:58.231698+00:00",
+  "checks": [
+    {
+      "path": "/health",
+      "authenticated": false,
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "body": {
+        "status": "ok"
+      }
+    },
+    {
+      "path": "/ready",
+      "authenticated": false,
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "body": {
+        "ready": true
+      }
+    },
+    {
+      "path": "/ask",
+      "authenticated": false,
+      "expected": 401,
+      "status": 401,
+      "passed": true,
+      "body": {
+        "detail": "Invalid or missing API key"
+      }
+    },
+    {
+      "path": "/ask",
+      "authenticated": true,
+      "expected": 200,
+      "status": 200,
+      "passed": true,
+      "body": {
+        "question": "Hello",
+        "answer": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+        "usage": {
+          "input_tokens": 2,
+          "output_tokens": 34,
+          "cost_usd": 2.07e-05
+        }
+      }
+    }
+  ]
+}

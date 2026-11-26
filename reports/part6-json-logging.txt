@@ -1,0 +1,4 @@
+{"ts": "2026-11-26T09:42:18.382455+00:00", "level": "INFO", "event": "http_request", "method": "GET", "path": "/health", "status": 200, "duration_ms": 3.45}
+{"ts": "2026-11-26T09:42:18.498094+00:00", "level": "INFO", "event": "http_request", "method": "POST", "path": "/ask", "status": 200, "duration_ms": 112.9}
+{"ts": "2026-11-26T09:42:18.507190+00:00", "level": "INFO", "event": "http_request", "method": "POST", "path": "/ask", "status": 422, "duration_ms": 5.59}
+{"ts": "2026-11-26T09:42:18.511261+00:00", "level": "INFO", "event": "http_request", "method": "GET", "path": "/missing-route", "status": 404, "duration_ms": 0.24}

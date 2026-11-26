@@ -1,0 +1,73 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "instance_id": "instance-f559b5",
+      "uptime_seconds": 185.2,
+      "storage": "redis",
+      "redis_connected": true
+    }
+  },
+  {
+    "path": "/chat/0cf39025-fea6-4046-8527-1a3a7f4e06a6/history",
+    "status": 200,
+    "body": {
+      "session_id": "0cf39025-fea6-4046-8527-1a3a7f4e06a6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "What is Docker?",
+          "timestamp": "2026-11-26T09:26:16.365358+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "Container là cách đóng gói app để chạy ở mọi nơi. Build once, run anywhere!",
+          "timestamp": "2026-11-26T09:26:16.499173+00:00"
+        },
+        {
+          "role": "user",
+          "content": "Why do we need containers?",
+          "timestamp": "2026-11-26T09:26:16.507479+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+          "timestamp": "2026-11-26T09:26:16.653806+00:00"
+        },
+        {
+          "role": "user",
+          "content": "What is Kubernetes?",
+          "timestamp": "2026-11-26T09:26:16.661051+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+          "timestamp": "2026-11-26T09:26:16.786405+00:00"
+        },
+        {
+          "role": "user",
+          "content": "How does load balancing work?",
+          "timestamp": "2026-11-26T09:26:16.792842+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+          "timestamp": "2026-11-26T09:26:16.896083+00:00"
+        },
+        {
+          "role": "user",
+          "content": "What is Redis used for?",
+          "timestamp": "2026-11-26T09:26:16.901502+00:00"
+        },
+        {
+          "role": "assistant",
+          "content": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+          "timestamp": "2026-11-26T09:26:17.006928+00:00"
+        }
+      ],
+      "count": 10
+    }
+  }
+]

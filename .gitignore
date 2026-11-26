@@ -20,6 +20,8 @@ build/
 venv/
 env/
 .venv/
+.venv-wsl/
+.venv-wsl-security/
 
 # ── IDE ──────────────────────────────��────────────────────
 .vscode/

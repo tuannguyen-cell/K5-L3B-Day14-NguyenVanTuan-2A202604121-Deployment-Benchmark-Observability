@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+date: Thu, 26 Nov 2026 08:17:14 GMT
+server: uvicorn
+content-length: 95
+content-type: application/json
+connection: close
+
+
+{"answer":"Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé."}

@@ -1,0 +1,583 @@
+{
+  "source": "AI rerun against running Part 4 production server; JWT values redacted",
+  "counts": {
+    "200": 10,
+    "429": 10
+  },
+  "evidence": [
+    {
+      "case": "missing_jwt",
+      "status": 401,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:14 GMT",
+        "server": "uvicorn",
+        "www-authenticate": "Bearer",
+        "content-length": "76",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": "Authentication required. Include: Authorization: Bearer <token>"
+      }
+    },
+    {
+      "case": "login",
+      "status": 200,
+      "body": {
+        "access_token": "[REDACTED]",
+        "token_type": "bearer",
+        "expires_in_minutes": 60
+      }
+    },
+    {
+      "case": "request",
+      "number": 1,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:14 GMT",
+        "server": "uvicorn",
+        "content-length": "210",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+        "usage": {
+          "requests_remaining": 9,
+          "budget_remaining_usd": 0.000204
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 2,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:14 GMT",
+        "server": "uvicorn",
+        "content-length": "210",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+        "usage": {
+          "requests_remaining": 8,
+          "budget_remaining_usd": 0.000224
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 3,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "178",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+        "usage": {
+          "requests_remaining": 7,
+          "budget_remaining_usd": 0.00024
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 4,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "187",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "usage": {
+          "requests_remaining": 6,
+          "budget_remaining_usd": 0.000259
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 5,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "187",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "usage": {
+          "requests_remaining": 5,
+          "budget_remaining_usd": 0.000277
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 6,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "179",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Agent đang hoạt động tốt! (mock response) Hỏi thêm câu hỏi đi nhé.",
+        "usage": {
+          "requests_remaining": 4,
+          "budget_remaining_usd": 0.000293
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 7,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "187",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "usage": {
+          "requests_remaining": 3,
+          "budget_remaining_usd": 0.000311
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 8,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "187",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "usage": {
+          "requests_remaining": 2,
+          "budget_remaining_usd": 0.000329
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 9,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "187",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Tôi là AI agent được deploy lên cloud. Câu hỏi của bạn đã được nhận.",
+        "usage": {
+          "requests_remaining": 1,
+          "budget_remaining_usd": 0.000348
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 10,
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "210",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "question": "Hello",
+        "answer": "Đây là câu trả lời từ AI agent (mock). Trong production, đây sẽ là response từ OpenAI/Anthropic.",
+        "usage": {
+          "requests_remaining": 0,
+          "budget_remaining_usd": 0.000368
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 11,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 12,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 13,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 14,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 15,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 16,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 17,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 18,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 19,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "request",
+      "number": 20,
+      "status": 429,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "x-ratelimit-limit": "10",
+        "x-ratelimit-remaining": "0",
+        "x-ratelimit-reset": "1795684276",
+        "retry-after": "59",
+        "content-length": "98",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "detail": {
+          "error": "Rate limit exceeded",
+          "limit": 10,
+          "window_seconds": 60,
+          "retry_after_seconds": 59
+        }
+      }
+    },
+    {
+      "case": "usage",
+      "status": 200,
+      "headers": {
+        "date": "Thu, 26 Nov 2026 09:10:15 GMT",
+        "server": "uvicorn",
+        "content-length": "184",
+        "content-type": "application/json",
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "x-xss-protection": "1; mode=block",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "connection": "close"
+      },
+      "body": {
+        "user_id": "student",
+        "date": "2026-11-26",
+        "requests": 20,
+        "input_tokens": 40,
+        "output_tokens": 604,
+        "cost_usd": 0.000368,
+        "budget_usd": 1.0,
+        "budget_remaining_usd": 0.999632,
+        "budget_used_pct": 0.0
+      }
+    }
+  ]
+}

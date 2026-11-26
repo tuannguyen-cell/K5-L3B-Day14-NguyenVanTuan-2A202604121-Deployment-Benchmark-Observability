@@ -1,0 +1,16 @@
+{
+  "source": "06-lab-complete",
+  "transport": "native Linux staging; source content unchanged except CRLF normalization",
+  "files": {
+    "Dockerfile": "9e5b86e9dd98c4a00ade9fcd333c67291e761605d6e38574b535da9e0ecec986",
+    "requirements.txt": "c3edf45d1569f8f0ef14ba81263a348229aca84e7ea3bee471995e3bdb72a955",
+    ".dockerignore": "bbe2feb70e0a79c31eb3807928053d1725ef48c3a088250ba6c3465dc5b94526",
+    "app/auth.py": "7ffe657dac27e1206872fdc0d4568e73213fba00575ec1e012336c16a844f437",
+    "app/config.py": "accb8e5183e697d2b7c45a1cd8c11539cf0e05dc734ee9721d198237c1f0a2b5",
+    "app/cost_guard.py": "327f05b16ba35bb39e3726ca0d8fc65821b8641acfb8aa8436b418617cf24f0d",
+    "app/main.py": "3b50bffe1c460a2ff65a5fcec1f87f0ac0c338e4bb1a35e337fe143c7e7a3704",
+    "app/rate_limiter.py": "2410114b3dacddae0b889ff30804bf33c104a3d197413bc97ef6a4e8a90b8852",
+    "app/redis_client.py": "cfb1824e760896085148748590bb98be48ce8bd10c80dd58abcccc2f0e97e588",
+    "utils/mock_llm.py": "dc1462f6b8046817e01983f79cc015d72c27eeef6b97c485c76a8dbc1f8bbe3f"
+  }
+}

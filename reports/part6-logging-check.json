@@ -1,0 +1,29 @@
+{
+  "http_checks": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/ask",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/ask",
+      "status": 422
+    },
+    {
+      "method": "GET",
+      "path": "/missing-route",
+      "status": 404
+    }
+  ],
+  "json_records": 4,
+  "request_fields_match": true,
+  "sensitive_header_and_question_absent": true,
+  "formatter_escaping_verified": true,
+  "server_exit_code": -15
+}

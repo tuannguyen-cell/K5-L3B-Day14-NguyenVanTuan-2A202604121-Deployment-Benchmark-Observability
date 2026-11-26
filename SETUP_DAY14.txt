@@ -1,0 +1,148 @@
+Chuẩn bị môi trường Day 14
+
+Repo làm bài:
+D:\Vinuni_AI\K5-L3B-Day14-NguyenVanTuan-2A202604121-Deployment-Benchmark-Observability
+
+Đã kiểm tra ngày 26/11/2026:
+- Ubuntu WSL2, Python Linux 3.11.18, os.name=posix.
+- Docker daemon Linux và Docker Compose hoạt động; hello-world chạy được.
+- Railway CLI 5.75.0 chạy được trong Ubuntu.
+- Hai môi trường Python đều pip check thành công.
+- check-environment.sh hoàn tất với 0 lỗi; Compose Part 2, 5, 7 hợp lệ.
+- API Part 1 trả HTTP 200 với question qua query.
+- JWT Part 4 cấp token thành công qua /auth/token (HTTP 200).
+- API Part 7 local trả HTTP 200 và /metrics có http_requests_total.
+- Đã tải sẵn redis:7-alpine và python:3.11-slim.
+Các tiến trình API dùng để kiểm tra đã dừng. Chưa chạy bài chấm Part 6
+vì bản khung còn TODO; chưa đăng nhập hoặc tạo dịch vụ Railway.
+
+1. Mở terminal đúng môi trường
+
+Từ PowerShell, vào Ubuntu:
+    wsl -d Ubuntu
+
+Trong Ubuntu, chạy:
+    cd /mnt/d/Vinuni_AI/K5-L3B-Day14-NguyenVanTuan-2A202604121-Deployment-Benchmark-Observability
+    source scripts/activate-wsl.sh
+    python -c 'import os,sys; print(sys.version); print(os.name)'
+    bash scripts/check-environment.sh
+
+Python phải là 3.11 và os.name là posix. Mỗi terminal mới cần activate lại.
+.venv có sẵn là Python Windows; dùng .venv-wsl cho lab này.
+Các runtime Linux được đặt tại D:\Vinuni_AI\.runtime\day14-linux.
+Lần import đầu trên /mnt/d có thể chậm; đợi uvicorn báo startup complete
+trước khi gọi API. Nếu thường xuyên khởi động chậm, cân nhắc chuyển toàn
+bộ repo và môi trường sang filesystem Linux trong một buổi tối ưu riêng.
+
+Nếu cần cài lại thư viện:
+    bash scripts/setup-wsl.sh
+Script giữ nguyên file .env đã có, không ghi đè cấu hình cá nhân.
+
+2. Chọn môi trường theo phần bài
+
+Part 1, 4 develop, 5 develop, 6, 7 develop:
+    source scripts/activate-wsl.sh
+
+Riêng Part 4 production (JWT): từ gốc repo chạy:
+    source scripts/activate-wsl.sh security
+    cd 04-api-gateway/production
+    python app.py
+
+Lý do tách: Part 6 và Part 7 ghim pydantic==2.9.0, Part 4 production
+yêu cầu pydantic>=2.11.0. Không cài requirements của Part 4 production
+vào .venv-wsl. Stack production Part 7 cài thư viện trong Docker.
+
+3. Bắt đầu Part 1
+
+Terminal Ubuntu 1, sau khi activate ở gốc repo:
+    cd 01-localhost-vs-production/develop
+    python app.py
+
+Terminal Ubuntu 2:
+    curl -i -X POST 'http://localhost:8000/ask?question=Hello'
+
+Endpoint này nhận question qua query. JSON như QUICK_START sẽ trả 422.
+Dừng server bằng Ctrl+C trước khi sang phần khác dùng cổng 8000.
+
+4. Docker
+
+Docker Desktop cần chạy và bật Settings > Resources > WSL Integration > Ubuntu.
+Tự kiểm tra trong Ubuntu:
+    docker version
+    docker compose version
+    docker run --rm hello-world
+
+File local đã được chuẩn bị bởi setup-wsl.sh:
+    02-docker/production/.env.local                         (rỗng)
+    05-scaling-reliability/production/.env.local             (rỗng)
+    01-localhost-vs-production/production/.env               (từ mẫu)
+    06-lab-complete/benchmark-observability/production/.env  (từ mẫu)
+Chúng được .gitignore loại trừ. Mock LLM không cần API key thật.
+File .env của Part 6 chỉ tạo khi làm config TODO tại CP5.
+
+Build Part 2 từ GỐC REPO:
+    docker build -f 02-docker/develop/Dockerfile -t my-agent:develop .
+    docker build -f 02-docker/production/Dockerfile -t my-agent:advanced .
+
+Compose dùng tên riêng và cùng tên đó cho up, ps, logs, down:
+    Part 2: -p k5-day14-docker
+    Part 5: -p k5-day14-scaling
+    Part 6: -p k5-day14-final
+    Part 7: -p k5-day14-observability
+
+Part 2 dùng cổng 80/443; Part 5 và Part 7 dùng 8080, phải chạy lần lượt.
+Part 7 còn dùng 3000 (Grafana), 9090 (Prometheus), 16686 (Jaeger),
+4318 (OTLP), 8089 (Locust); Part 7 local dùng 8001 và 8002.
+
+5. Railway đã chọn cho phần deploy
+
+Railway CLI Linux được cài riêng trong workspace, source activate-wsl.sh
+sẽ thêm nó vào PATH. Đây là binary chính thức nên không cần Node.js Linux.
+Kiểm tra:
+    railway --version
+
+Bạn cần tài khoản GitHub có quyền push vào repo và tài khoản Railway.
+Tự đăng nhập khi chuẩn bị deploy:
+    railway login
+Nếu browser không mở từ WSL, dùng:
+    railway login --browserless
+
+Chỉ deploy sau khi làm xong Part 6. Thư mục deploy: 06-lab-complete/.
+Cần service agent + Redis trên Railway; đặt AGENT_API_KEY và REDIS_URL
+bằng biến môi trường trên nền tảng. Không dùng app mẫu Part 3 để nộp.
+Kiểm tra /health 200, /ready 200, POST /ask thiếu key 401, đúng key 200.
+Xem quyền lợi và giới hạn tài khoản trên dashboard trước khi tạo dịch vụ;
+nếu nền tảng yêu cầu thẻ mà bạn không muốn nhập, báo Lab Coach theo RULES.
+
+Chưa cần GCP account, API key OpenAI, Go cài trên máy hoặc Redis cài trên
+Ubuntu: lab dùng mock LLM, Go mẫu build trong Docker và Redis chạy container.
+
+6. Lộ trình lớp K5 và điều kiện hoàn thành
+
+Đọc README -> RULES -> CHECKPOINTS -> SUBMISSION -> RUBRIC.
+Ưu tiên lưu ý K5 trong README khi CODE_LAB hoặc QUICK_START mâu thuẫn.
+Thứ tự: CP0 setup -> Part 1 -> Part 2 -> Part 4 -> Part 5 -> Part 6
+-> Part 3 deploy agent Part 6 -> Part 7 local -> Part 7 Docker sau giờ lab.
+
+Part 6 chiếm 60/120 điểm thô. Làm tại 06-lab-complete/, giữ nguyên script
+chấm. Chạy --static-only sớm; bản đầy đủ cần PASS 12/12 trên Linux + Docker.
+Không sửa check_production_ready.py hoặc eval/golden_dataset.jsonl.
+
+Part 4 production lấy JWT tại POST /auth/token, student/demo123.
+Part 5 production dùng POST /chat ở http://localhost:8080.
+Part 7 chỉ ghi JSON nếu có --out; eval v2 thêm --url http://localhost:8002.
+Locust phải dùng headless --csv để có bằng chứng scaling.
+
+Bài nộp cần MISSION_ANSWERS.md (kèm AI log), DEPLOYMENT.md,
+BENCHMARK_REPORT.md, JSON trong reports/, CSV trong benchmark-results/,
+7 ảnh trong screenshots/ và code Part 6. Tạo nội dung khi thực hiện lab;
+không điền số liệu trước khi đo. Thư mục chứa bằng chứng đã được tạo sẵn.
+Tên repo yêu cầu DAY14 viết hoa; remote hiện tại dùng Day14. Kiểm tra và
+đổi tên trên GitHub Settings theo mẫu SUBMISSION trước khi nộp.
+Repo phải Public; nộp link trên LMS. Deadline: 23:59 GMT+7 ngày lab,
+trừ khi Lab Coach thông báo khác.
+
+Nguồn cài công cụ và tích hợp:
+https://docs.docker.com/desktop/features/wsl/
+https://docs.astral.sh/uv/guides/install-python/
+https://docs.railway.com/cli

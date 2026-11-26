@@ -1,0 +1,22 @@
+{
+  "project_id": "190a6b1e-b876-4f38-9f26-7d55061e18f7",
+  "environment": "production",
+  "url": "https://k5-l3b-day14-nguyenvantuan-2a202604121-deploymen-production.up.railway.app",
+  "deployment_id": "300c8e5e-12ed-4cad-958e-cfd294794ae1",
+  "target_port": 8080,
+  "root_directory": "/06-lab-complete",
+  "services": [
+    {
+      "id": "642232be-5473-4f56-aa15-69f46ed6ec81",
+      "name": "K5-L3B-Day14-NguyenVanTuan-2A202604121-Deploymen",
+      "status": "SUCCESS",
+      "deployment_id": "300c8e5e-12ed-4cad-958e-cfd294794ae1"
+    },
+    {
+      "id": "41ffafed-8464-4edb-aac1-ec793396e0d7",
+      "name": "Redis",
+      "status": "SUCCESS",
+      "deployment_id": "3a91439e-48e0-48f6-ae5f-9bdef24185d9"
+    }
+  ]
+}
