@@ -1,5 +1,9 @@
 # Các bước còn lại để nộp Day 14
 
+## Demo trình bày
+
+Từ gốc repo chạy `python demo/server.py`, mở http://127.0.0.1:8787. Không cần cài thêm thư viện. Demo dùng API Railway thật, key giữ tại server local; benchmark và ảnh observability đọc từ bằng chứng đã lưu. Kịch bản trình bày 3–5 phút và cách cấu hình máy khác: [demo/README.md](demo/README.md). Kiểm tra gateway 5/5 đạt; kiểm tra trình duyệt desktop/mobile và HTTP 200/401/429 tại `reports/demo-verification.json`.
+
 ## Đã hoàn thành trên máy
 
 - Part 1–5: câu trả lời và bằng chứng trong `MISSION_ANSWERS.md`.

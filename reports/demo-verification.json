@@ -1,0 +1,132 @@
+{
+  "gateway_tests_passed": 5,
+  "browser": {
+    "desktop": "1440x1150",
+    "mobile": "390x844",
+    "horizontal_overflow": false,
+    "uncaught_js_errors": 0
+  },
+  "checks": [
+    "live health/ready 200",
+    "authenticated ask 200",
+    "missing key 401",
+    "rate limit 429",
+    "saved evidence table 4 rows; eval 23/23"
+  ],
+  "rate_summary": "Đã gửi 12 request: 8 × HTTP 200, 4 × HTTP 429.\nRedis đã chặn các request vượt quota bằng HTTP 429.",
+  "session_rows": [
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "429",
+      "316 ms",
+      "Rate limit exceeded"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "429",
+      "313.3 ms",
+      "Rate limit exceeded"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "429",
+      "324.8 ms",
+      "Rate limit exceeded"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "429",
+      "362.4 ms",
+      "Rate limit exceeded"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "412.1 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "442.1 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "418.1 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "455.5 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "408 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "429.3 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "450.1 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:37",
+      "POST /ask · thử quota",
+      "200",
+      "429.9 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:32",
+      "POST /ask · thiếu key",
+      "401",
+      "317.4 ms",
+      "Invalid or missing API key"
+    ],
+    [
+      "17:50:31",
+      "POST /ask · có key",
+      "200",
+      "564.3 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:31",
+      "GET /ready",
+      "200",
+      "355.8 ms",
+      "Thành công"
+    ],
+    [
+      "17:50:31",
+      "GET /health",
+      "200",
+      "362.3 ms",
+      "Thành công"
+    ]
+  ],
+  "verified_at_utc": "2026-11-26T10:51:21.718948+00:00"
+}

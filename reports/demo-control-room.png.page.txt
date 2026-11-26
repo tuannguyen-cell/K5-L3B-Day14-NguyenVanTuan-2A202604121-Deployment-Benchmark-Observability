@@ -1,0 +1,119 @@
+14
+AGENT LAB
+DEPLOYMENT / OBSERVABILITY
+CONTROL ROOM
+◉   Demo trực tiếp
+▥   Kết quả benchmark
+◎   Quan sát hệ thống
+NGUYEN VAN TUAN
+2A202604121 · VinUniversity
+DAY 14 / PRODUCTION AGENT
+MOCK LLM · LAB DEMO
+BUILD IT. DEPLOY IT. MEASURE IT.
+Từ câu hỏi đến
+hệ thống vận hành.
+
+Trải nghiệm agent trên Railway, kiểm tra lớp bảo vệ API
+và đọc bằng chứng từ các lần chạy lab.
+
+14
+DEPLOYMENT
+BENCHMARK
+OBSERVABILITY
+Agent + Redis sẵn sàng
+Kiểm tra lúc 17:49:25
+Kiểm tra hệ thống ↗
+01 Hỏi agent
+LIVE REQUEST
+
+Phản hồi mẫu từ mock LLM; không phải mô hình AI sinh câu trả lời thực.
+
+CÂU HỎI CỦA BẠN
+Giới hạn 2.000 ký tự
+Gửi câu hỏi ↗
+PHẢN HỒI
+CHƯA GỬI
+Câu trả lời sẽ xuất hiện ở đây sau khi API phản hồi.
+02 Thử lớp bảo vệ
+401
+Xác thực API key
+
+Gửi một request không có key. API phải từ chối truy cập.
+
+Thử request thiếu key ↗
+429
+Giới hạn truy cập
+
+Gửi tối đa 12 request liên tiếp. Quota chung: 10 request/phút/key; lượt hỏi đáp cũng dùng quota này.
+
+Chạy thử giới hạn ↗
+Có sử dụng quota và chi phí mock. Chờ hết cửa sổ 60 giây nếu muốn thử lại.
+03 Nhật ký phiên demo
+Xóa hiển thị
+
+Chỉ lưu trong trang đang mở. Xóa hiển thị không đặt lại quota Redis.
+
+THỜI ĐIỂM	THAO TÁC	HTTP	THỜI GIAN	KẾT QUẢ
+17:49:25	GET /ready	200	366.9 ms	Thành công
+17:49:25	GET /health	200	399.4 ms	Thành công
+MEASURED, NOT ESTIMATED
+Bằng chứng hiệu năng
+KẾT QUẢ ĐÃ LƯU · 26/11/2026
+
+Benchmark local của agent observability v2, mỗi lượt 300 request. Đây là số liệu lab đã lưu, không phải phép đo trực tiếp Railway.
+
+EVAL V2 FIXED
+23/23
+Golden dataset · quality gate 100%
+THROUGHPUT · C50
+81.57
+Request/giây · môi trường local
+P95 · C10
+231 ms
+Mục tiêu SLO ≤ 500 ms
+ĐIỂM VƯỢT SLO
+C100
+p95 vượt ngưỡng ở tải cao
+Độ trễ theo mức tải
+P95 / 500 MS SLO
+C1
+237.6 ms
+C10
+231 ms
+C50
+473.9 ms
+C100
+3453.4 ms
+CONCURRENCY	RPS	P50	P95	TỶ LỆ LỖI	SLO
+1	4.09	202.4 ms	237.6 ms	1.00%	PASS
+10	37.81	195 ms	231 ms	1.33%	PASS
+50	81.57	314.1 ms	473.9 ms	1.33%	PASS
+100	51.28	533.1 ms	3453.4 ms	1.33%	FAIL
+
+Nguồn: reports/load_v2_c*.json và reports/eval_v2_fixed.json. Giữ cả kết quả FAIL để thể hiện giới hạn hệ thống.
+
+FOLLOW THE SIGNAL
+Quan sát từ đầu đến cuối
+ẢNH MINH CHỨNG ĐÃ LƯU
+01 / DEPLOYMENT
+Railway + Redis
+
+Hai service Online trên production.
+
+02 / METRICS
+Grafana dashboard
+
+Theo dõi tải, độ trễ và tỷ lệ lỗi.
+
+03 / TRACING
+Jaeger slow trace
+
+Truy vết thời gian xử lý của LLM.
+
+04 / ALERTING
+Prometheus alerts
+
+Phát hiện lỗi và độ trễ vượt ngưỡng.
+
+DAY 14 · NGUYEN VAN TUAN · 2A202604121
+https://k5-l3b-day14-nguyenvantuan-2a202604121-deploymen-production.up.railway.app
